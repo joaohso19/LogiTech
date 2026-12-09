@@ -9,5 +9,5 @@ if($caminho !== '/' && file_exists($arquivoFisico) && is_file($arquivoFisico)){
     return false;
 }
 
-require_once __DIR__ . 'index.php';
+require_once __DIR__ . '/index.php';
 ?>

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace app\Models;
+namespace App\Models;
 
-use config\Database;
+use Config\Database;
 use PDO;
 
 abstract class BaseModel

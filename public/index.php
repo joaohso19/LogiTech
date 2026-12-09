@@ -10,6 +10,10 @@ if(!file_exists($autoloadPath)){
 
 require_once $autoloadPath;
 
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
 if(isset($_GET['url'])){
     $url = $_GET['url'];
 } else{
@@ -31,20 +35,20 @@ $metodo = $segmentos[1] ?? 'index';
 # Encontra o Parâmetro
 $parametros = array_slice($segmentos, 2);
 
-# Encontra o Arquivo
-$caminhoArquivo = __DIR__ . "/../app/Controllers/{$controllerNome}.php";
+# Encontra a classe do Controller
+$controllerClasse = "App\\Controllers\\{$controllerNome}";
 
 # Valida os Controller, Método e Parâmetro
-    if(class_exists($caminhoArquivo)){
-        $controller = new $caminhoArquivo();
-        if(method_exists($controller, $metodo)){
-            call_user_func_array([$controller, $metodo], $parametros);
-        } else{
-            http_response_code(404);
-            echo "<h1>Erro 404.</h1><p>Ação {$metodo} não encontrado no Controller.</p>";
-        }
-    } else{
-        http_response_code(500);
-        echo "<h1>Erro 500.</h1><p>Classe {$controllerNome} mal configurado.</p>";
+if (class_exists($controllerClasse)) {
+    $controller = new $controllerClasse();
+    if (method_exists($controller, $metodo)) {
+        call_user_func_array([$controller, $metodo], $parametros);
+    } else {
+        http_response_code(404);
+        echo "<h1>Erro 404.</h1><p>Ação {$metodo} não encontrada no Controller.</p>";
     }
+} else {
+    http_response_code(404);
+    echo "<h1>Erro 404.</h1><p>Controller {$controllerNome} não encontrado.</p>";
+}
 ?>
